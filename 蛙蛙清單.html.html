@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <title>行李清單（自動儲存）</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 20px;
+    }
+    h2 {
+      margin-top: 30px;
+      color: #333;
+    }
+    ul {
+      list-style-type: none;
+      padding: 0;
+    }
+    li {
+      cursor: pointer;
+      padding: 8px;
+      border: 1px solid #ccc;
+      margin-bottom: 5px;
+      user-select: none;
+      border-radius: 5px;
+    }
+    .checked {
+      text-decoration: line-through;
+      background-color: #d3ffd3;
+    }
+  </style>
+</head>
+<body>
+
+<h1>旅行行李清單</h1>
+
+<h2>🧳 蛙の行李箱</h2>
+<ul id="suitcase">
+  <li data-id="s1">衣服、褲子</li>
+  <li data-id="s2">性感內褲、襪子</li>
+  <li data-id="s3">拖鞋</li>
+  <li data-id="s4">充電器、</li>
+  <li data-id="s5">洗面乳、刮鬍刀、髮箍</li>
+  <li data-id="s6">梳子、髮蠟</li>
+  <li data-id="s7">毛巾</li>
+  <li data-id="s8">牙刷牙膏</li>
+  <li data-id="s9">發泡錠、寶礦力粉</li>
+  <li data-id="s10">衛生紙、濕紙巾、口罩</li>
+  <li data-id="s11">泡麵</li>
+  <li data-id="s12">保冷袋、保鮮盒</li>
+  <li data-id="s13">電湯匙、餐具(碗/筷子)、鋼杯</li>
+  <li data-id="s14">電腦、USB CF</li>
+</ul>
+
+<h2>🎒 蛙の隨身行李</h2>
+<ul id="carryon">
+  <li data-id="c1">護照、電子機票</li>
+  <li data-id="c2">行動電源、轉接插頭</li>
+  <li data-id="c3">錢包(歐元)</li>
+  <li data-id="c4">耳機</li>
+  <li data-id="c5">外套</li>
+  <li data-id="c6">普拿疼、隨身藥物</li>
+  <li data-id="c7">E SIM</li>
+  <li data-id="c8">眼鏡</li>
+  <li data-id="c9">頸枕</li>
+</ul>
+
+<script>
+  function loadChecklist(listId) {
+    const list = document.getElementById(listId);
+    const saved = JSON.parse(localStorage.getItem("checklist_" + listId) || "{}");
+    for (let li of list.children) {
+      const id = li.dataset.id;
+      if (saved[id]) {
+        li.classList.add("checked");
+      }
+    }
+  }
+
+  function saveChecklist(listId) {
+    const list = document.getElementById(listId);
+    const status = {};
+    for (let li of list.children) {
+      const id = li.dataset.id;
+      status[id] = li.classList.contains("checked");
+    }
+    localStorage.setItem("checklist_" + listId, JSON.stringify(status));
+  }
+
+  function setupList(listId) {
+    const list = document.getElementById(listId);
+    list.addEventListener("click", function(e) {
+      if (e.target.tagName === "LI") {
+        e.target.classList.toggle("checked");
+        saveChecklist(listId);
+      }
+    });
+    loadChecklist(listId);
+  }
+
+  // 設定兩個清單
+  setupList("suitcase");
+  setupList("carryon");
+</script>
+
+</body>
+</html>
